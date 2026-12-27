@@ -1,3 +1,5 @@
+<a href="https://reclamatupasta.vercel.app"><img src="src/app/icon.svg" width="96" height="96" alt="Logo de Reclama tu pasta"></a>
+
 # Reclama tu pasta
 
 ¿Tu vuelo llegó tarde, lo cancelaron o no te dejaron embarcar? Cuenta qué pasó y la app calcula si te corresponde
