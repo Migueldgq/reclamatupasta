@@ -177,3 +177,16 @@ describe("aerolínea y vuelo", () => {
     else expect(r.caso).not.toHaveProperty("aerolineaUE");
   });
 });
+
+describe("frases cortas de usuarios", () => {
+  it.each<[string, number]>([
+    ["Iberia Madrid–Nueva York, llegué con 3 h 30 de retraso", 210],
+    ["llegamos 3 horas 45 tarde", 225],
+    ["Londres-Madrid Ryanair 5 horas tarde ayer", 300],
+    ["vuelo de bcn a Londres 4h tarde", 240],
+    ["llegué 4 horas tarde el 15 de octubre", 240],
+    ["llegamos con un retraso de 4 horas 15 de octubre", 240],
+  ])("%s → %s min", (t, min) => expect(caso(t)).toMatchObject({ tipo: "retraso", retrasoMin: min }));
+  it("bcn en minúsculas", () => expect(caso("vuelo de bcn a Londres 4h tarde").origen).toBe("BCN"));
+  it("la tarde del día no es un retraso", () => expect(caso("volé a las 5 de la tarde").tipo).toBeUndefined());
+});

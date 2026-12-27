@@ -5,6 +5,7 @@ import type { Caso, Causa } from "./reglas.ts";
 
 /** Nombres en español, sin tildes. Las ciudades con varios aeropuertos van al principal. */
 export const CIUDADES: Record<string, string> = {
+  bcn: "BCN",
   // España
   "madrid": "MAD", "madrid barajas": "MAD", "barajas": "MAD", "barcelona": "BCN", "barcelona el prat": "BCN", "el prat": "BCN",
   "palma": "PMI", "palma de mallorca": "PMI", "mallorca": "PMI", "malaga": "AGP", "alicante": "ALC", "valencia": "VLC",
@@ -237,7 +238,7 @@ const IMPRECISO = /(casi|menos de|unos|unas|aproximadamente|alrededor de|cerca d
 const DURACION = new RegExp(
   `(?<![\\w:.,])(?:(\\d{1,2}):(\\d{2})\\s*(?:h|horas)\\b` +
     `|${NUM}\\s*h(\\d{2})(?:\\s*(?:m|min|minutos))?\\b` +
-    `|${NUM}\\s*(?:h|hs|hrs?|horas?)\\b(?:\\s*(?:y|con)?\\s*(?:(media)|(cuarto)|${NUM}\\s*(?:m|min|mins|minutos?))\\b)?` +
+    `|${NUM}\\s*(?:h|hs|hrs?|horas?)\\b(?:\\s*(?:y|con)?\\s*(?:(media)\\b|(cuarto)\\b|${NUM}\\s*(?:(?:m|min|mins|minutos?)\\b|(?=\\s+(?:de (?:retraso|demora)|con retraso|tarde)\\b|\\s*(?:[.;]|$)))))?` +
     `|${NUM}\\s*(?:min|mins|minutos?)\\b)`,
   "g",
 );
@@ -307,7 +308,8 @@ function buscarTipo(t: string): Caso["tipo"] | undefined {
   if (cancelado) return "cancelacion";
   if (denegado) return "denegacion";
   const tarde = /\b(lleg|aterri|sali|despeg)\w*\s+([^\s.;]+\s+){0,6}?tarde\b/.test(t.replace(/\b(la|esta|media) tarde\b/g, "#"));
-  return tarde || afirma(t, /\b((retras|demor)\w*|(despues|mas tarde) de lo previsto)/) ? "retraso" : undefined;
+  const cantidadTarde = /(?<![a-z])(h ?\d{2}|h|hs|hrs?|horas?|min|mins|minutos?|media|cuarto)\s+tarde\b/.test(t);
+  return tarde || cantidadTarde || afirma(t, /\b((retras|demor)\w*|(despues|mas tarde) de lo previsto)/) ? "retraso" : undefined;
 }
 
 const CAUSAS: [Causa, RegExp][] = [
