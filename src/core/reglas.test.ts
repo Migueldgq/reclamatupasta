@@ -95,3 +95,8 @@ describe("organismo y fechas", () => {
     expect(ev({ tipo: "cancelacion", avisoDias: 1, fecha: "2027-10-23" }).estado).toBe("error");
   });
 });
+
+describe("nombres de ciudad", () => {
+  it.each([["FCO", "Roma"], ["JFK", "Nueva York"], ["CDG", "París"], ["TFS", "Tenerife Sur"]])("%s → %s", (iata, ciudad) =>
+    expect(buscarAeropuerto(iata)?.ciudad).toBe(ciudad));
+});
