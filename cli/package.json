@@ -1,0 +1,22 @@
+{
+  "name": "reclamatupasta",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Calcula la compensación por tu vuelo retrasado o cancelado y escribe la reclamación.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "reclamatupasta": "dist/reclamatupasta.js"
+  },
+  "files": [
+    "dist",
+    "LICENCIAS-TERCEROS.txt"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "bundle": "npx --yes esbuild@0.28.2 src/index.ts --bundle --platform=node --target=node20 --format=esm --charset=utf8 --banner:js=\"#!/usr/bin/env node\n/* eslint-disable */\" --outfile=dist/reclamatupasta.js",
+    "tarball": "npm run bundle && mkdir -p ../public && npm pack --pack-destination ../public && mv ../public/reclamatupasta-*.tgz ../public/cli.tgz"
+  }
+}
