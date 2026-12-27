@@ -9,7 +9,7 @@ Calcula cuánto te deben por un vuelo retrasado, cancelado o en el que no te dej
 No hace falta instalar nada: `npx` lo descarga y lo ejecuta. Necesita Node 20 o posterior.
 
 ```bash
-npx https://reclamatupasta.vercel.app/cli.tgz
+npx https://reclamatupasta.miguelddev.com/cli.tgz
 ```
 
 La dirección funcionará cuando la web esté publicada.
@@ -37,7 +37,7 @@ El modo guiado puede guardar la carta en un `.txt` con el nombre que elijas. Nun
 ### Ejemplo con JSON
 
 ```bash
-npx https://reclamatupasta.vercel.app/cli.tgz --json "Mi vuelo Madrid–Roma de Iberia llegó 4 h tarde el 3 de noviembre de 2026"
+npx https://reclamatupasta.miguelddev.com/cli.tgz --json "Mi vuelo Madrid–Roma de Iberia llegó 4 h tarde el 3 de noviembre de 2026"
 ```
 
 ```json
@@ -93,7 +93,7 @@ npx https://reclamatupasta.vercel.app/cli.tgz --json "Mi vuelo Madrid–Roma de 
   "mcpServers": {
     "reclamatupasta": {
       "command": "npx",
-      "args": ["-y", "https://reclamatupasta.vercel.app/cli.tgz", "mcp"]
+      "args": ["-y", "https://reclamatupasta.miguelddev.com/cli.tgz", "mcp"]
     }
   }
 }

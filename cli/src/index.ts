@@ -17,7 +17,7 @@ Uso:
   reclamatupasta mcp                          Servidor MCP por stdio, para tu agente
 
 Ejemplo, sin instalar nada:
-  npx https://reclamatupasta.vercel.app/cli.tgz "Mi vuelo Madrid–Roma de Iberia llegó 4 h tarde el 3 de noviembre"
+  npx https://reclamatupasta.miguelddev.com/cli.tgz "Mi vuelo Madrid–Roma de Iberia llegó 4 h tarde el 3 de noviembre"
 
 Opciones:
   --json      Salida en JSON. Los errores van a stderr: {"error":{"message":"..."}}

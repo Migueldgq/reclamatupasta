@@ -1,11 +1,11 @@
-<a href="https://reclamatupasta.vercel.app"><img src="src/app/icon.svg" width="96" height="96" alt="Logo de Reclama tu pasta"></a>
+<a href="https://reclamatupasta.miguelddev.com"><img src="src/app/icon.svg" width="96" height="96" alt="Logo de Reclama tu pasta"></a>
 
 # Reclama tu pasta
 
 ¿Tu vuelo llegó tarde, lo cancelaron o no te dejaron embarcar? Cuenta qué pasó y la app calcula si te corresponde
 una compensación, de cuánto, y te escribe la reclamación.
 
-**Web:** https://reclamatupasta.vercel.app
+**Web:** https://reclamatupasta.miguelddev.com
 
 > Información orientativa, no es asesoramiento jurídico.
 
@@ -15,10 +15,10 @@ una compensación, de cuánto, y te escribe la reclamación.
 - **Terminal.** El cálculo se hace en tu ordenador, sin enviar tu caso a ningún sitio.
 
   ```sh
-  npx https://reclamatupasta.vercel.app/cli.tgz "Mi vuelo Madrid–Roma de Ryanair llegó 4 h tarde el 3 de noviembre"
+  npx https://reclamatupasta.miguelddev.com/cli.tgz "Mi vuelo Madrid–Roma de Ryanair llegó 4 h tarde el 3 de noviembre"
   ```
 
-- **Tu agente (MCP).** Añade `https://reclamatupasta.vercel.app/api/mcp` como servidor. Los datos pasan por tu agente y
+- **Tu agente (MCP).** Añade `https://reclamatupasta.miguelddev.com/api/mcp` como servidor. Los datos pasan por tu agente y
   por nuestro servidor, que no los guarda. Para que no pasen por nuestro servidor, usa la orden `mcp` de la
   [CLI](cli/README.md).
 
